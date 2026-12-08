@@ -1,0 +1,77 @@
+# CURSOR SKILLS & RULES FOR FLUTTER WORDPRESS SPORTS CLUB APP
+
+اسم التطبيق: تطبيق نادي رياض الخبراء (Riyadh Alkhabra Sports Club App)
+نوع التطبيق: تعريفي، إخباري، وخدمي لنادي رياضي (WordPress REST API)
+رابط الموقع: https://riyadhkhabrasc.com
+رابط Figma: https://www.figma.com/proto/I3mbpKj7LOv7BwaoXnrTQ4/
+
+أنت تعمل بصفتك: Senior Flutter Developer & Mobile Architect.
+
+## 1. PROJECT OVERVIEW & TECH STACK
+- Framework: Flutter (Latest Stable Version)
+- Backend API: WordPress Core REST API (`/wp-json/wp/v2/`)
+- Base API URL: https://riyadhkhabrasc.com/wp-json/
+- Architecture: Feature-First Clean Architecture (Data, Domain, Presentation)
+- State Management: flutter_bloc / cubit
+- Network Layer: dio + Interceptors
+- Responsive UI: flutter_screenutil (Base Design: 390x844)
+- Localization: RTL First (Arabic) + English
+- Typography: Cairo via Google Fonts
+- Visual identity: Club blue `#0A2342`, gold `#D4AF37`
+
+## 2. DIRECTORY STRUCTURE
+lib/
+├── core/
+│   ├── constants/       # App Colors, API Endpoints, Assets, Spacing
+│   ├── network/         # Dio Client, Failure, WordpressApi
+│   ├── theme/           # Club Brand Colors, Typography
+│   ├── utils/           # Date Formatters, HTML/WP parsers
+│   ├── widgets/         # Shared widgets
+│   ├── localization/    # ARB files (ar template, en)
+│   ├── di/              # get_it
+│   └── routing/         # App shell / navigation
+├── features/
+│   ├── home/            # Website-aligned home sections
+│   ├── news/            # Club News
+│   ├── matches/         # Events tab (website: الفعاليات)
+│   ├── squad/           # Members by membership type (members CPT)
+│   └── club_info/       # About, contact
+└── main.dart
+
+## 3. WORDPRESS REST API ENDPOINTS (confirmed live)
+- News: `/wp/v2/posts?_embed`
+- Categories: `/wp/v2/categories`
+- Pages: `/wp/v2/pages`
+- Media: `/wp/v2/media`
+- Events CPT: `/wp/v2/events`
+- Members CPT: `/wp/v2/members`
+- Members taxonomy: `/wp/v2/members_tax`
+- Products CPT: `/wp/v2/products`
+- Jobs CPT: `/wp/v2/jobs`
+- No `/matches` or `/players` CPT currently
+
+## 4. HOME SCREEN SECTIONS (match website)
+1. Hero / legacy + stats
+2. Club news slider (`posts`)
+3. Sports & teams (static until taxonomy exists)
+4. Upcoming events (`events`)
+5. Memberships (static plans from site)
+6. Club products (`products`)
+7. Contact us
+
+## 5. UI/UX & CODING STANDARDS
+- No inline hex colors or magic numbers. Use `AppColors` and `AppSpacing`.
+- Use `.r`, `.w`, `.h`, `.sp` for all measurements.
+- RTL: `EdgeInsetsDirectional`.
+- Repositories return `Future<Either<Failure, T>>` (dartz).
+- Cubits emit: Initial, Loading, Success, Error.
+- CachedNetworkImage + Shimmer for WP images.
+- Match Figma brand colors and card layouts.
+
+## 6. BUILD PHASES
+1. Architecture, Theme, ScreenUtil, Localization — DONE
+2. Dio + WordpressApi — DONE
+3. Home Screen — DONE
+4. News & Announcements — DONE
+5. Squad / Members — DONE
+6. Club Info — DONE
